@@ -15,10 +15,10 @@ const destinations = [
 ];
 
 const vehicles = {
-  sedan: { name: "Sedan 4 chỗ", image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=500&q=75" },
-  suv: { name: "SUV 7 chỗ", image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=500&q=75" },
-  minibus: { name: "Minibus 16 chỗ", image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=500&q=75" },
-  limousine: { name: "Limousine 9 chỗ", image: "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=500&q=75" }
+  sedan: { name: "Sedan 4 chỗ", image: "assets/vehicles/sedan.jpg" },
+  suv: { name: "SUV 7 chỗ", image: "assets/vehicles/suv.jpg" },
+  minibus: { name: "Minibus 16 chỗ", image: "assets/vehicles/minibus.jpg" },
+  limousine: { name: "Limousine 9 chỗ", image: "assets/vehicles/limo-green.jpg" }
 };
 
 const rates = {
