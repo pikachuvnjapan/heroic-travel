@@ -114,7 +114,7 @@ h1, h2, h3, p { margin-top: 0; }
 .fleet-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .vehicle-card { background: #f8f7f3; box-shadow: 0 4px 18px rgba(33,31,25,.07); }
 .vehicle-card__image { height: 166px; overflow: hidden; background: #d1cec6; }
-.vehicle-card__image img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.vehicle-card__image img { width: 100%; height: 100%; object-fit: cover; object-position: center 78%; transition: transform .6s; }
 .vehicle-card:hover .vehicle-card__image img { transform: scale(1.05); }
 .vehicle-card__body { padding: 16px 16px 13px; }
 .vehicle-card__title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
@@ -194,7 +194,7 @@ h1, h2, h3, p { margin-top: 0; }
 .dialog-top h2 { margin: 0; font: 600 24px var(--font-display); }
 .dialog-close { width: 36px; height: 36px; border: 0; background: transparent; color: #272825; font-size: 29px; line-height: 1; }
 .booking-summary { display: grid; grid-template-columns: 76px 1fr auto; align-items: center; gap: 14px; margin: 17px 25px 7px; padding: 12px; background: #eeece6; }
-.booking-summary__image { width: 76px; height: 56px; object-fit: cover; background: #d5d1c6; }
+.booking-summary__image { width: 76px; height: 56px; object-fit: cover; object-position: center 78%; background: #d5d1c6; }
 .booking-summary__route { font-weight: 700; font-size: 12px; }
 .booking-summary__vehicle, .booking-summary__trip { margin-top: 2px; color: #77756e; font-size: 10px; }
 .booking-summary__price { color: #856527; font-size: 13px; font-weight: 700; text-align: right; }
