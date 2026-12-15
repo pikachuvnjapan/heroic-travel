@@ -499,6 +499,48 @@ function renderConfirmation() {
   panel.hidden = false;
 }
 
+// ---- Google Ads conversion tracking ----
+// Paste each conversion label from Google Ads (Goals > Conversions > Tag setup,
+// the part after "AW-18628313610/"). Empty labels only send the event name.
+const ADS_ID = "AW-18628313610";
+const CONVERSION_LABELS = {
+  booking: "",   // Khách gửi yêu cầu đặt xe (chuyển đổi chính)
+  call: "",      // Bấm gọi điện
+  whatsapp: "",  // Bấm WhatsApp
+  zalo: ""       // Bấm Zalo
+};
+
+function trackConversion(kind, extra) {
+  if (typeof window.gtag !== "function") return;
+  const params = Object.assign({ event_category: "contact", event_label: kind }, extra || {});
+  const label = CONVERSION_LABELS[kind];
+  if (label) window.gtag("event", "conversion", Object.assign({ send_to: ADS_ID + "/" + label }, extra || {}));
+  window.gtag("event", kind === "booking" ? "generate_lead" : "contact_" + kind, params);
+}
+
+function setEnhancedConversionData() {
+  if (typeof window.gtag !== "function") return;
+  const email = document.getElementById("customerEmail").value.trim().toLowerCase();
+  const digits = document.getElementById("customerPhone").value.replace(/\D/g, "").replace(/^0+/, "");
+  const phone = digits ? document.getElementById("customerCountry").value + digits : "";
+  const data = {};
+  if (email) data.email = email;
+  if (phone) data.phone_number = phone;
+  if (Object.keys(data).length) window.gtag("set", "user_data", data);
+}
+
+function setupContactTracking() {
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (!link) return;
+    const href = link.getAttribute("href");
+    const place = link.closest("#confirmationPanel") ? "confirmation" : link.closest(".quick-contact") ? "floating" : "page";
+    if (href.startsWith("tel:")) trackConversion("call", { link_location: place });
+    else if (href.includes("wa.me")) trackConversion("whatsapp", { link_location: place });
+    else if (href.includes("zalo.me")) trackConversion("zalo", { link_location: place });
+  }, true);
+}
+
 function sendBookingToOwner() {
   const val = (id) => document.getElementById(id).value.trim();
   const payload = {
@@ -607,6 +649,9 @@ function setup() {
     deliveryState = "sending";
     renderConfirmation();
     sendBookingToOwner();
+    setEnhancedConversionData();
+    const bookingPrice = routePrice(activeTrip.from, activeTrip.to, selectedCar);
+    trackConversion("booking", { value: bookingPrice || 0, currency: "VND", transaction_id: currentBookingId });
     document.getElementById("confirmationPanel").hidden = false;
     document.querySelector(".dialog-submit").hidden = true;
     document.getElementById("dialogTitle").textContent = t("Yêu cầu đã sẵn sàng");
@@ -639,6 +684,7 @@ function setup() {
 }
 
 setup();
+setupContactTracking();
 captureLocalization();
 initializeLanguageSwitcher();
 applyLanguage(currentLanguage);
