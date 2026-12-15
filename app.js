@@ -507,7 +507,7 @@ const CONVERSION_LABELS = {
   booking: "7U8CCLmt7ckdEIqE1rJF", // submit_lead_form: khách gửi yêu cầu đặt xe (chuyển đổi chính)
   call: "_h6MCPiw38wdEIqE1rJF", // Liên hệ - gọi, WhatsApp, Zalo (bấm gọi điện)
   whatsapp: "_h6MCPiw38wdEIqE1rJF", // Liên hệ - gọi, WhatsApp, Zalo (bấm whatsapp)
-  zalo: ""       // Bấm Zalo
+  zalo: "_h6MCPiw38wdEIqE1rJF" // Liên hệ - gọi, WhatsApp, Zalo (bấm zalo)
 };
 
 function trackConversion(kind, extra) {
