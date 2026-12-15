@@ -446,6 +446,8 @@ let currentBookingId = "";
 let deliveryState = "";
 const USD_RATE = 26000; // VND per 1 USD, approximate; update when needed
 const OWNER_EMAIL = "nobiteo2000@gmail.com";
+// FormSubmit alias for OWNER_EMAIL (keeps the address out of the request URL)
+const FORM_ENDPOINT = "9add95f8e3e66ade251a3987bff529ac";
 
 function makeBookingId() {
   const d = new Date();
@@ -554,7 +556,7 @@ function sendBookingToOwner() {
     "Kênh liên hệ": new FormData(document.getElementById("bookingForm")).get("contactMethod"),
     "Nội dung": makeBookingMessage()
   };
-  fetch("https://formsubmit.co/ajax/" + OWNER_EMAIL, {
+  fetch("https://formsubmit.co/ajax/" + FORM_ENDPOINT, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify(payload)
