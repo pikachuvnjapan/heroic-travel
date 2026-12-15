@@ -45,7 +45,7 @@ img { max-width: 100%; display: block; }
 .language-switch__menu small { color: #989990; font-size: 10px; font-weight: 700; }
 .menu-toggle { display: none; }
 .hero { min-height: 730px; position: relative; display: grid; grid-template-columns: 1fr minmax(390px, 475px); align-items: center; gap: 50px; padding: 150px max(32px, calc((100vw - 1200px) / 2)) 90px; overflow: hidden; }
-.hero__backdrop { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,8,8,.94) 0%, rgba(8,9,9,.82) 42%, rgba(8,9,9,.35) 100%), linear-gradient(0deg, #0d1b2a 0%, transparent 34%), url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=90") center 52%/cover; transform: scale(1.015); }
+.hero__backdrop { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,8,8,.94) 0%, rgba(8,9,9,.82) 42%, rgba(8,9,9,.35) 100%), linear-gradient(0deg, #0d1b2a 0%, transparent 34%), url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=78") center 52%/cover; transform: scale(1.015); }
 .hero__content, .booking-card, .scroll-cue { position: relative; z-index: 1; }
 .hero__content { max-width: 580px; padding-bottom: 20px; }
 .eyebrow { margin: 0 0 17px; color: var(--gold-light); font-size: 10px; font-weight: 700; letter-spacing: .22em; }
