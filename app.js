@@ -504,7 +504,7 @@ function renderConfirmation() {
 // the part after "AW-18628313610/"). Empty labels only send the event name.
 const ADS_ID = "AW-18628313610";
 const CONVERSION_LABELS = {
-  booking: "",   // Khách gửi yêu cầu đặt xe (chuyển đổi chính)
+  booking: "7U8CCLmt7ckdEIqE1rJF", // submit_lead_form: khách gửi yêu cầu đặt xe (chuyển đổi chính)
   call: "",      // Bấm gọi điện
   whatsapp: "",  // Bấm WhatsApp
   zalo: ""       // Bấm Zalo
