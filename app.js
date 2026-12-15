@@ -445,9 +445,9 @@ function makeBookingMessage() {
 let currentBookingId = "";
 let deliveryState = "";
 const USD_RATE = 26000; // VND per 1 USD, approximate; update when needed
-const OWNER_EMAIL = "nobiteo2000@gmail.com";
-// FormSubmit alias for OWNER_EMAIL (keeps the address out of the request URL)
-const FORM_ENDPOINT = "9add95f8e3e66ade251a3987bff529ac";
+// Google Apps Script web app (apps-script/Code.gs): emails nobiteo2000@gmail.com
+// and logs each booking to the "Heroic Travel - Đơn đặt xe" Google Sheet.
+const BOOKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbxvvm2PG0dcEk3-yAK9RBHztAZKDSdHnw9ymSplsytx1aSLPN06L24xqGiEIHTC-RfZag/exec";
 
 function makeBookingId() {
   const d = new Date();
@@ -545,23 +545,29 @@ function setupContactTracking() {
 
 function sendBookingToOwner() {
   const val = (id) => document.getElementById(id).value.trim();
+  const price = routePrice(activeTrip.from, activeTrip.to, selectedCar);
   const payload = {
-    _subject: "Đơn đặt xe " + currentBookingId + " — Heroic Travel",
-    _template: "table",
-    _captcha: "false",
-    "Mã đặt xe": currentBookingId,
-    "Họ tên": val("customerName"),
-    "Điện thoại": val("customerCountry") + " " + val("customerPhone"),
-    "Email": val("customerEmail"),
-    "Kênh liên hệ": new FormData(document.getElementById("bookingForm")).get("contactMethod"),
-    "Nội dung": makeBookingMessage()
+    id: currentBookingId,
+    name: val("customerName"),
+    phone: val("customerCountry") + " " + val("customerPhone"),
+    email: val("customerEmail"),
+    contact: new FormData(document.getElementById("bookingForm")).get("contactMethod"),
+    route: activeTrip.from + " → " + activeTrip.to,
+    vehicle: vehicleName(selectedCar),
+    tripType: activeTrip.type === "roundtrip" ? "Khứ hồi" : "Một chiều",
+    date: val("detailDate"),
+    time: val("detailTime"),
+    pickup: val("exactPickup"),
+    dropoff: val("exactDropoff"),
+    passengers: val("detailPassengers"),
+    price: price ? price : "Báo giá",
+    message: makeBookingMessage(),
+    website: (document.getElementById("hpWebsite") || {}).value || ""
   };
-  fetch("https://formsubmit.co/ajax/" + FORM_ENDPOINT, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify(payload)
-  }).then((r) => r.ok ? r.json() : Promise.reject(r))
-    .then((data) => { deliveryState = String(data.success) === "true" ? "sent" : "failed"; })
+  // text/plain body avoids a CORS preflight, which Apps Script does not answer
+  fetch(BOOKING_ENDPOINT, { method: "POST", body: JSON.stringify(payload) })
+    .then((r) => r.ok ? r.json() : Promise.reject(r))
+    .then((data) => { deliveryState = data && data.success ? "sent" : "failed"; })
     .catch(() => { deliveryState = "failed"; })
     .finally(() => { if (!document.getElementById("confirmationPanel").hidden) renderConfirmation(); });
 }
