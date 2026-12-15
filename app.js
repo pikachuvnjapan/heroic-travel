@@ -26,9 +26,11 @@ const translations = {
 };
 
 translations.en["Mở Zalo"] = "Open Zalo";
+translations.en["Đã sao chép nội dung. Dán vào ô chat Zalo để gửi."] = "Message copied. Paste it into the Zalo chat to send.";
 translations.en["Mở WhatsApp"] = "Open WhatsApp";
 translations.en["Đã chọn tuyến"] = "Route selected:";
 translations.ru["Mở Zalo"] = "Открыть Zalo";
+translations.ru["Đã sao chép nội dung. Dán vào ô chat Zalo để gửi."] = "Текст скопирован. Вставьте его в чат Zalo, чтобы отправить.";
 translations.ru["Mở WhatsApp"] = "Открыть WhatsApp";
 translations.ru["Đã chọn tuyến"] = "Выбран маршрут:";
 Object.assign(translations.en, {
@@ -323,6 +325,7 @@ function refreshBookingSummary() {
     const channel = contactLink(method, makeBookingMessage());
     const link = document.getElementById("sendBookingLink");
     link.href = channel.href;
+    pendingCopyText = method === "zalo" ? makeBookingMessage() : "";
     link.textContent = channel.label + " ↗";
     document.getElementById("confirmationText").textContent = method === "phone"
       ? t("Gọi cho Heroic Travel và đọc thông tin chuyến đi đã chuẩn bị.")
@@ -407,6 +410,8 @@ function makeBookingMessage() {
   ];
   return lines.filter(Boolean).join("\n");
 }
+
+let pendingCopyText = "";
 
 function showToast(message) {
   toast.textContent = message;
@@ -493,6 +498,7 @@ function setup() {
     const channel = contactLink(method, message);
     const link = document.getElementById("sendBookingLink");
     link.href = channel.href;
+    pendingCopyText = method === "zalo" ? makeBookingMessage() : "";
     link.textContent = channel.label + " ↗";
     document.getElementById("confirmationText").textContent = method === "phone"
       ? t("Gọi cho Heroic Travel và đọc thông tin chuyến đi đã chuẩn bị.")
@@ -503,6 +509,10 @@ function setup() {
     document.getElementById("confirmationPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 
+  document.getElementById("sendBookingLink").addEventListener("click", () => {
+    if (!pendingCopyText || !navigator.clipboard) return;
+    navigator.clipboard.writeText(pendingCopyText).then(() => showToast(t("Đã sao chép nội dung. Dán vào ô chat Zalo để gửi.")), () => {});
+  });
   document.querySelectorAll(".gallery-filter").forEach((button) => button.addEventListener("click", () => {
     document.querySelectorAll(".gallery-filter").forEach((item) => item.classList.toggle("is-active", item === button));
     document.querySelectorAll(".gallery-item").forEach((item) => {
