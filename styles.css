@@ -253,11 +253,26 @@ h1, h2, h3, p { margin-top: 0; }
 .choice-grid label input:checked + span { border-color: #b4502a; color: #72571e; background: #f3ead3; }
 .dialog-submit { width: 100%; margin-top: 19px; }
 .form-footnote { margin: 11px 0 0; color: #77756e; font-size: 9px; text-align: center; }
-.confirmation-panel { display: flex; gap: 13px; margin-top: 15px; padding: 14px; border: 1px solid #a6bc9d; background: #eff4ec; }
-.confirmation-panel__icon { width: 24px; height: 24px; flex: 0 0 24px; display: grid; place-items: center; border-radius: 50%; color: white; background: #648158; }
-.confirmation-panel strong { font-size: 12px; }
-.confirmation-panel p { margin: 2px 0 5px; color: #626b5e; font-size: 10px; }
-.confirmation-panel a { color: #516a45; font-size: 10px; font-weight: 700; text-decoration: underline; }
+.confirmation-panel { margin-top: 15px; padding: 18px; border: 1px solid #d9e1ec; border-radius: 12px; background: #fff; }
+.confirmation-panel[hidden] { display: none; }
+.confirm-head { text-align: center; margin-bottom: 14px; }
+.confirm-check { width: 52px; height: 52px; margin: 0 auto 10px; display: grid; place-items: center; border: 2px solid #2e9d5b; border-radius: 50%; color: #2e9d5b; font-size: 24px; }
+.confirm-head strong { display: block; color: #0d1b2a; font-size: 18px; }
+.confirm-head p { margin: 6px 0 0; color: #5c6675; font-size: 12px; line-height: 1.6; }
+.confirm-table { margin: 0; border: 1px solid #e3e8ef; border-radius: 8px; overflow: hidden; }
+.confirm-table > div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 12px; border-top: 1px solid #e3e8ef; font-size: 12px; }
+.confirm-table > div:first-child { border-top: 0; }
+.confirm-table dt { color: #6b7380; text-transform: uppercase; letter-spacing: .03em; font-size: 10px; }
+.confirm-table dd { margin: 0; color: #0d1b2a; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+.confirm-status { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 10px; text-transform: uppercase; }
+.confirm-status--sending { color: #8a6a10; background: #fbf1d3; }
+.confirm-status--sent { color: #1f7a45; background: #dff3e6; }
+.confirm-status--failed { color: #a33a22; background: #fbe3dc; }
+.confirm-actions { display: grid; gap: 8px; margin-top: 14px; }
+.confirm-btn { display: block; min-height: 44px; padding: 12px; border-radius: 8px; color: #fff; text-align: center; font-size: 13px; font-weight: 700; }
+.confirm-btn--whatsapp { background: #25a35a; }
+.confirm-btn--zalo { background: #0068ff; }
+.confirm-btn--call { background: #0d1b2a; }
 .toast { position: fixed; z-index: 20; left: 50%; bottom: 25px; transform: translate(-50%,20px); padding: 10px 16px; border: 1px solid rgba(232,116,59,.5); background: #171918; color: var(--gold-light); font-size: 11px; opacity: 0; pointer-events: none; transition: .25s ease; }
 .toast.is-visible { transform: translate(-50%,0); opacity: 1; }
 [hidden] { display: none !important; }

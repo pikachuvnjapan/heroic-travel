@@ -30,6 +30,46 @@ translations.en["Đã sao chép nội dung. Dán vào ô chat Zalo để gửi."
 translations.en["Mở WhatsApp"] = "Open WhatsApp";
 translations.en["Đã chọn tuyến"] = "Route selected:";
 translations.ru["Mở Zalo"] = "Открыть Zalo";
+if (!translations.en["Mã đặt xe:"]) translations.en["Mã đặt xe:"] = "Booking ID:";
+if (!translations.ru["Mã đặt xe:"]) translations.ru["Mã đặt xe:"] = "Номер заказа:";
+if (!translations.en["Mã đặt xe"]) translations.en["Mã đặt xe"] = "Booking ID";
+if (!translations.ru["Mã đặt xe"]) translations.ru["Mã đặt xe"] = "Номер заказа";
+if (!translations.en["Tuyến"]) translations.en["Tuyến"] = "Route";
+if (!translations.ru["Tuyến"]) translations.ru["Tuyến"] = "Маршрут";
+if (!translations.en["Loại xe"]) translations.en["Loại xe"] = "Vehicle";
+if (!translations.ru["Loại xe"]) translations.ru["Loại xe"] = "Автомобиль";
+if (!translations.en["Loại chuyến"]) translations.en["Loại chuyến"] = "Trip type";
+if (!translations.ru["Loại chuyến"]) translations.ru["Loại chuyến"] = "Тип поездки";
+if (!translations.en["Ngày đón"]) translations.en["Ngày đón"] = "Pickup date";
+if (!translations.ru["Ngày đón"]) translations.ru["Ngày đón"] = "Дата подачи";
+if (!translations.en["Giờ đón"]) translations.en["Giờ đón"] = "Pickup time";
+if (!translations.ru["Giờ đón"]) translations.ru["Giờ đón"] = "Время подачи";
+if (!translations.en["Ngày về"]) translations.en["Ngày về"] = "Return date";
+if (!translations.ru["Ngày về"]) translations.ru["Ngày về"] = "Дата возвращения";
+if (!translations.en["Số hiệu chuyến bay"]) translations.en["Số hiệu chuyến bay"] = "Flight number";
+if (!translations.ru["Số hiệu chuyến bay"]) translations.ru["Số hiệu chuyến bay"] = "Номер рейса";
+if (!translations.en["Giá tham khảo"]) translations.en["Giá tham khảo"] = "Quoted price";
+if (!translations.ru["Giá tham khảo"]) translations.ru["Giá tham khảo"] = "Ориентировочная цена";
+if (!translations.en["Trạng thái"]) translations.en["Trạng thái"] = "Status";
+if (!translations.ru["Trạng thái"]) translations.ru["Trạng thái"] = "Статус";
+if (!translations.en["Đã gửi — chờ xác nhận"]) translations.en["Đã gửi — chờ xác nhận"] = "Sent — pending confirmation";
+if (!translations.ru["Đã gửi — chờ xác nhận"]) translations.ru["Đã gửi — chờ xác nhận"] = "Отправлено — ожидает подтверждения";
+if (!translations.en["Chưa gửi được — vui lòng nhắn cho chúng tôi"]) translations.en["Chưa gửi được — vui lòng nhắn cho chúng tôi"] = "Not sent — please message us";
+if (!translations.ru["Chưa gửi được — vui lòng nhắn cho chúng tôi"]) translations.ru["Chưa gửi được — vui lòng nhắn cho chúng tôi"] = "Не отправлено — напишите нам";
+if (!translations.en["Đang gửi..."]) translations.en["Đang gửi..."] = "Sending...";
+if (!translations.ru["Đang gửi..."]) translations.ru["Đang gửi..."] = "Отправка...";
+if (!translations.en["Yêu cầu chưa tự gửi được. Bấm WhatsApp hoặc Zalo bên dưới để gửi thông tin cho Heroic Travel."]) translations.en["Yêu cầu chưa tự gửi được. Bấm WhatsApp hoặc Zalo bên dưới để gửi thông tin cho Heroic Travel."] = "Your request could not be sent automatically. Tap WhatsApp or Zalo below to send it to Heroic Travel.";
+if (!translations.ru["Yêu cầu chưa tự gửi được. Bấm WhatsApp hoặc Zalo bên dưới để gửi thông tin cho Heroic Travel."]) translations.ru["Yêu cầu chưa tự gửi được. Bấm WhatsApp hoặc Zalo bên dưới để gửi thông tin cho Heroic Travel."] = "Не удалось отправить запрос автоматически. Нажмите WhatsApp или Zalo ниже, чтобы отправить его Heroic Travel.";
+if (!translations.en["Cảm ơn bạn đã chọn Heroic Travel. Chúng tôi đã nhận yêu cầu và sẽ liên hệ sớm để xác nhận chuyến đi."]) translations.en["Cảm ơn bạn đã chọn Heroic Travel. Chúng tôi đã nhận yêu cầu và sẽ liên hệ sớm để xác nhận chuyến đi."] = "Thank you for choosing Heroic Travel. We have received your request and will contact you soon to confirm your trip.";
+if (!translations.ru["Cảm ơn bạn đã chọn Heroic Travel. Chúng tôi đã nhận yêu cầu và sẽ liên hệ sớm để xác nhận chuyến đi."]) translations.ru["Cảm ơn bạn đã chọn Heroic Travel. Chúng tôi đã nhận yêu cầu và sẽ liên hệ sớm để xác nhận chuyến đi."] = "Спасибо, что выбрали Heroic Travel. Мы получили запрос и скоро свяжемся с вами для подтверждения.";
+if (!translations.en["Đã nhận yêu cầu đặt xe!"]) translations.en["Đã nhận yêu cầu đặt xe!"] = "Booking request received!";
+if (!translations.ru["Đã nhận yêu cầu đặt xe!"]) translations.ru["Đã nhận yêu cầu đặt xe!"] = "Запрос на бронирование получен!";
+if (!translations.en["Nhắn WhatsApp"]) translations.en["Nhắn WhatsApp"] = "Chat on WhatsApp";
+if (!translations.ru["Nhắn WhatsApp"]) translations.ru["Nhắn WhatsApp"] = "Написать в WhatsApp";
+if (!translations.en["Nhắn Zalo"]) translations.en["Nhắn Zalo"] = "Chat on Zalo";
+if (!translations.ru["Nhắn Zalo"]) translations.ru["Nhắn Zalo"] = "Написать в Zalo";
+if (!translations.en["Gọi ngay"]) translations.en["Gọi ngay"] = "Call now";
+if (!translations.ru["Gọi ngay"]) translations.ru["Gọi ngay"] = "Позвонить";
 translations.ru["Đã sao chép nội dung. Dán vào ô chat Zalo để gửi."] = "Текст скопирован. Вставьте его в чат Zalo, чтобы отправить.";
 translations.ru["Mở WhatsApp"] = "Открыть WhatsApp";
 translations.ru["Đã chọn tuyến"] = "Выбран маршрут:";
@@ -320,17 +360,7 @@ function refreshBookingSummary() {
   document.getElementById("editVehicle").addEventListener("click", () => bookingDialog.close(), { once: true });
   const isReady = document.querySelector(".dialog-submit").hidden;
   document.getElementById("dialogTitle").textContent = t(isReady ? "Yêu cầu đã sẵn sàng" : "Hoàn tất yêu cầu");
-  if (isReady) {
-    const method = new FormData(document.getElementById("bookingForm")).get("contactMethod");
-    const channel = contactLink(method, makeBookingMessage());
-    const link = document.getElementById("sendBookingLink");
-    link.href = channel.href;
-    pendingCopyText = method === "zalo" ? makeBookingMessage() : "";
-    link.textContent = channel.label + " ↗";
-    document.getElementById("confirmationText").textContent = method === "phone"
-      ? t("Gọi cho Heroic Travel và đọc thông tin chuyến đi đã chuẩn bị.")
-      : t("Nội dung chuyến đi đã được chuẩn bị. Mở kênh liên hệ để gửi yêu cầu trực tiếp.");
-  }
+  if (isReady) renderConfirmation();
 }
 
 function currentTrip() {
@@ -394,6 +424,7 @@ function makeBookingMessage() {
   const price = routePrice(activeTrip.from, activeTrip.to, selectedCar);
   const lines = [
     t("Yêu cầu đặt xe — HEROIC TRAVEL"),
+    currentBookingId ? t("Mã đặt xe:") + " " + currentBookingId : "",
     t("Họ tên:") + " " + document.getElementById("customerName").value.trim(),
     t("Điện thoại:") + " " + document.getElementById("customerCountry").value + " " + document.getElementById("customerPhone").value.trim(),
     t("Email:") + " " + document.getElementById("customerEmail").value.trim(),
@@ -411,7 +442,86 @@ function makeBookingMessage() {
   return lines.filter(Boolean).join("\n");
 }
 
-let pendingCopyText = "";
+let currentBookingId = "";
+let deliveryState = "";
+const USD_RATE = 26000; // VND per 1 USD, approximate; update when needed
+const OWNER_EMAIL = "nobiteo2000@gmail.com";
+
+function makeBookingId() {
+  const d = new Date();
+  const ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+  return "HT-" + ymd + "-" + String(Math.floor(100 + Math.random() * 900));
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function bookingDetails() {
+  const price = routePrice(activeTrip.from, activeTrip.to, selectedCar);
+  const val = (id) => document.getElementById(id).value.trim();
+  const rows = [
+    [t("Mã đặt xe"), currentBookingId],
+    [t("Tuyến"), localizedDestination(activeTrip.from) + " → " + localizedDestination(activeTrip.to)],
+    [t("Loại xe"), vehicleName(selectedCar)],
+    [t("Loại chuyến"), t(activeTrip.type === "roundtrip" ? "Khứ hồi" : "Một chiều")],
+    [t("Ngày đón"), formatDate(val("detailDate"))],
+    [t("Giờ đón"), val("detailTime")],
+    [t("Điểm đón"), val("exactPickup")],
+    [t("Điểm trả"), val("exactDropoff")],
+    [t("Số khách"), val("detailPassengers")],
+    [t("Giá tham khảo"), price ? formatPrice(price) + " (~" + Math.round(price / USD_RATE) + " USD)" : t("Báo giá")]
+  ];
+  if (activeTrip.type === "roundtrip") rows.splice(6, 0, [t("Ngày về"), formatDate(val("detailReturnDate"))]);
+  if (val("flightNumber")) rows.push([t("Số hiệu chuyến bay"), val("flightNumber")]);
+  return rows;
+}
+
+function renderConfirmation() {
+  const panel = document.getElementById("confirmationPanel");
+  const message = makeBookingMessage();
+  const enc = encodeURIComponent(message);
+  const status = deliveryState === "sent" ? t("Đã gửi — chờ xác nhận")
+    : deliveryState === "failed" ? t("Chưa gửi được — vui lòng nhắn cho chúng tôi")
+    : t("Đang gửi...");
+  const lead = deliveryState === "failed"
+    ? t("Yêu cầu chưa tự gửi được. Bấm WhatsApp hoặc Zalo bên dưới để gửi thông tin cho Heroic Travel.")
+    : t("Cảm ơn bạn đã chọn Heroic Travel. Chúng tôi đã nhận yêu cầu và sẽ liên hệ sớm để xác nhận chuyến đi.");
+  panel.innerHTML =
+    '<div class="confirm-head"><div class="confirm-check">✓</div><strong>' + escapeHtml(t("Đã nhận yêu cầu đặt xe!")) + '</strong><p>' + escapeHtml(lead) + '</p></div>' +
+    '<dl class="confirm-table">' + bookingDetails().map(([k, v]) => '<div><dt>' + escapeHtml(k) + '</dt><dd>' + escapeHtml(v) + '</dd></div>').join("") +
+    '<div><dt>' + escapeHtml(t("Trạng thái")) + '</dt><dd><span class="confirm-status confirm-status--' + (deliveryState || "sending") + '">' + escapeHtml(status) + '</span></dd></div></dl>' +
+    '<div class="confirm-actions">' +
+      '<a class="confirm-btn confirm-btn--whatsapp" href="https://wa.me/84368727713?text=' + enc + '" target="_blank" rel="noreferrer">' + escapeHtml(t("Nhắn WhatsApp")) + '</a>' +
+      '<a class="confirm-btn confirm-btn--zalo" data-copy-zalo href="https://zalo.me/0368727713" target="_blank" rel="noreferrer">' + escapeHtml(t("Nhắn Zalo")) + '</a>' +
+      '<a class="confirm-btn confirm-btn--call" href="tel:+84918870019">' + escapeHtml(t("Gọi ngay")) + '</a>' +
+    '</div>';
+  panel.hidden = false;
+}
+
+function sendBookingToOwner() {
+  const val = (id) => document.getElementById(id).value.trim();
+  const payload = {
+    _subject: "Đơn đặt xe " + currentBookingId + " — Heroic Travel",
+    _template: "table",
+    _captcha: "false",
+    "Mã đặt xe": currentBookingId,
+    "Họ tên": val("customerName"),
+    "Điện thoại": val("customerCountry") + " " + val("customerPhone"),
+    "Email": val("customerEmail"),
+    "Kênh liên hệ": new FormData(document.getElementById("bookingForm")).get("contactMethod"),
+    "Nội dung": makeBookingMessage()
+  };
+  fetch("https://formsubmit.co/ajax/" + OWNER_EMAIL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(payload)
+  }).then((r) => r.ok ? r.json() : Promise.reject(r))
+    .then((data) => { deliveryState = String(data.success) === "true" ? "sent" : "failed"; })
+    .catch(() => { deliveryState = "failed"; })
+    .finally(() => { if (!document.getElementById("confirmationPanel").hidden) renderConfirmation(); });
+}
+
 
 function showToast(message) {
   toast.textContent = message;
@@ -493,26 +603,22 @@ function setup() {
   bookingDialog.addEventListener("cancel", () => document.body.classList.remove("dialog-open"));
   document.getElementById("bookingForm").addEventListener("submit", (event) => {
     event.preventDefault();
-    const method = new FormData(event.currentTarget).get("contactMethod");
-    const message = makeBookingMessage();
-    const channel = contactLink(method, message);
-    const link = document.getElementById("sendBookingLink");
-    link.href = channel.href;
-    pendingCopyText = method === "zalo" ? makeBookingMessage() : "";
-    link.textContent = channel.label + " ↗";
-    document.getElementById("confirmationText").textContent = method === "phone"
-      ? t("Gọi cho Heroic Travel và đọc thông tin chuyến đi đã chuẩn bị.")
-      : t("Nội dung chuyến đi đã được chuẩn bị. Mở kênh liên hệ để gửi yêu cầu trực tiếp.");
+    currentBookingId = makeBookingId();
+    deliveryState = "sending";
+    renderConfirmation();
+    sendBookingToOwner();
     document.getElementById("confirmationPanel").hidden = false;
     document.querySelector(".dialog-submit").hidden = true;
     document.getElementById("dialogTitle").textContent = t("Yêu cầu đã sẵn sàng");
     document.getElementById("confirmationPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 
-  document.getElementById("sendBookingLink").addEventListener("click", () => {
-    if (!pendingCopyText || !navigator.clipboard) return;
-    navigator.clipboard.writeText(pendingCopyText).then(() => showToast(t("Đã sao chép nội dung. Dán vào ô chat Zalo để gửi.")), () => {});
+  document.getElementById("confirmationPanel").addEventListener("click", (event) => {
+    const link = event.target.closest("[data-copy-zalo]");
+    if (!link || !navigator.clipboard) return;
+    navigator.clipboard.writeText(makeBookingMessage()).then(() => showToast(t("Đã sao chép nội dung. Dán vào ô chat Zalo để gửi.")), () => {});
   });
+;
   document.querySelectorAll(".gallery-filter").forEach((button) => button.addEventListener("click", () => {
     document.querySelectorAll(".gallery-filter").forEach((item) => item.classList.toggle("is-active", item === button));
     document.querySelectorAll(".gallery-item").forEach((item) => {
