@@ -82,6 +82,19 @@ Object.assign(translations.ru, {
   "Bãi biển miền Trung": "Побережье Центрального Вьетнама", "Bờ biển Việt Nam": "Побережье Вьетнама", "Cảnh rừng và núi": "Лесные и горные пейзажи", "Chọn tuyến sân bay Cam Ranh đến Nha Trang": "Выбрать маршрут из аэропорта Камрань в Нячанг", "Chọn tuyến TP. Hồ Chí Minh đến Đà Lạt": "Выбрать маршрут из Хошимина в Далат", "Chọn tuyến TP. Hồ Chí Minh đến Mũi Né": "Выбрать маршрут из Хошимина в Муйне", "Chọn tuyến TP. Hồ Chí Minh đến Vũng Tàu": "Выбрать маршрут из Хошимина в Вунгтау", "Cung đường hướng về vùng biển Mũi Né": "Дорога к побережью Муйне", "Cung đường từ sân bay Cam Ranh đến Nha Trang": "Маршрут из аэропорта Камрань в Нячанг", "Cung đường từ Thành phố Hồ Chí Minh đến Đà Lạt": "Маршрут из Хошимина в Далат", "Cung đường từ Thành phố Hồ Chí Minh đến Mũi Né": "Маршрут из Хошимина в Муйне", "Cung đường từ Thành phố Hồ Chí Minh đến Vũng Tàu": "Маршрут из Хошимина в Вунгтау", "Cung đường xanh giữa thiên nhiên": "Зелёная дорога среди природы", "Điều hướng chính": "Главная навигация", "Đổi chiều tuyến đường": "Изменить направление маршрута", "Đóng": "Закрыть", "Đường phố Việt Nam": "Улица во Вьетнаме", "Ghế trẻ em, điểm dừng hoặc ghi chú khác": "Детское кресло, остановки или другие пожелания", "Gọi hotline": "Позвонить", "Gọi hotline Heroic Travel": "Позвонить в Heroic Travel", "Hành trình đường dài trên cung đường Việt Nam": "Дальняя поездка по дорогам Вьетнама", "Heroic Travel - Trang chủ": "Heroic Travel — главная", "Heroic Travel — Explore, Experience, Excellence": "Heroic Travel — Explore, Experience, Excellence", "Khách sạn, địa chỉ hoặc điểm đến": "Отель, адрес или место назначения", "Khách sạn, địa chỉ hoặc sân bay": "Отель, адрес или аэропорт", "Liên hệ Heroic Travel qua WhatsApp": "Связаться с Heroic Travel в WhatsApp", "Liên hệ Heroic Travel qua Zalo": "Связаться с Heroic Travel в Zalo", "Liên hệ nhanh": "Быстрая связь", "Lọc thư viện ảnh": "Фильтр галереи", "Mã quốc gia": "Код страны", "Minibus 16 chỗ của Heroic Travel": "16-местный микроавтобус Heroic Travel", "Mở menu": "Открыть меню", "Núi rừng Đà Lạt": "Горы Далата", "Phong cảnh Nha Trang và Cam Ranh": "Пейзажи Нячанга и Камрани", "Sedan của Heroic Travel": "Седан Heroic Travel", "Số điện thoại": "Номер телефона", "SUV của Heroic Travel": "Внедорожник Heroic Travel", "Tên của bạn": "Ваше имя", "Thung lũng xanh ở Việt Nam": "Зелёная долина во Вьетнаме", "Ví dụ: VN123": "Например: VN123", "VinFast Limo Green của Heroic Travel": "VinFast Limo Green компании Heroic Travel", "Heroic Travel": "Heroic Travel", "WhatsApp": "WhatsApp", "Zalo": "Zalo"
 });
 
+Object.assign(translations.en, {
+  "Rạch Giá": "Rach Gia", "Tuyến đường": "Route", "Xe 4 chỗ": "4-Seater", "Xe 7 chỗ": "7-Seater", "Đặt xe": "Book",
+  "Giá một chiều theo xe, hiển thị cả USD và VND như bảng tham khảo.": "One-way fares per vehicle, shown in USD and VND as in the reference price list.",
+  "Giá tính theo xe cho một chiều. Chiều ngược lại cùng mức giá; khứ hồi tính gấp đôi.": "Prices are per vehicle, one way. Reverse routes use the same fare; double the fare for a round trip.",
+  "Từ 1.000.000đ": "From 1,000,000 VND"
+});
+Object.assign(translations.ru, {
+  "Rạch Giá": "Ратьзя", "Tuyến đường": "Маршрут", "Xe 4 chỗ": "4-местный автомобиль", "Xe 7 chỗ": "7-местный автомобиль", "Đặt xe": "Заказать",
+  "Giá một chiều theo xe, hiển thị cả USD và VND như bảng tham khảo.": "Цена за автомобиль в одну сторону указана в USD и VND, как в таблице цен.",
+  "Giá tính theo xe cho một chiều. Chiều ngược lại cùng mức giá; khứ hồi tính gấp đôi.": "Цена указана за автомобиль в одну сторону. Обратный маршрут стоит столько же; поездка туда и обратно — двойная цена.",
+  "Từ 1.000.000đ": "От 1 000 000 VND"
+});
+
 const supportedLanguages = ["vi", "en", "ru"];
 let currentLanguage = "vi";
 try {
@@ -165,9 +178,24 @@ function updatePassengerAndBagOptions() {
 }
 
 function renderDirectoryPrices() {
-  document.querySelectorAll(".price-card__list [data-amount]").forEach((element) => {
-    element.textContent = formatPrice(Number(element.dataset.amount));
-  });
+  const tableBody = document.getElementById("priceDirectoryBody");
+  if (!tableBody) return;
+  const vndFormat = new Intl.NumberFormat("vi-VN");
+  const vehicles = [
+    { key: "sedan", label: t("Xe 4 chỗ") },
+    { key: "suv", label: t("Xe 7 chỗ") },
+    { key: "limousine", label: t("Limousine") }
+  ];
+  tableBody.innerHTML = referencePricingRoutes.map((route) => {
+    const pickupName = localizedDestination(route.from);
+    const dropoffName = localizedDestination(route.to);
+    const prices = vehicles.map(({ key, label }) => {
+      const [usd, vnd] = route[key];
+      return '<td data-label="' + label + '"><div class="price-table__fare"><strong>' + usd + ' USD</strong><span>(' + vndFormat.format(vnd) + ' VND)</span></div></td>';
+    }).join("");
+    return '<tr><th scope="row" class="price-table__route">' + pickupName + ' <span aria-hidden="true">↔</span> ' + dropoffName + '</th>' + prices +
+      '<td class="price-table__action" data-label="' + t("Đặt xe") + '"><button class="price-route-select" type="button" data-pickup="' + route.from + '" data-dropoff="' + route.to + '">' + t("Chọn tuyến này") + ' <span aria-hidden="true">→</span></button></td></tr>';
+  }).join("");
 }
 
 function applyLanguage(language) {
@@ -249,6 +277,7 @@ const destinations = [
   "Hồ Tràm",
   "Bến Tre",
   "Cần Thơ",
+  "Rạch Giá",
   "Đà Nẵng",
   "Cảng Phú Mỹ"
 ];
@@ -260,12 +289,26 @@ const vehicles = {
   limousine: { name: "Limousine 9 chỗ", image: "assets/vehicles/limo-green.jpg" }
 };
 
-const rates = {
-  "TP. Hồ Chí Minh|Mũi Né": { sedan: 1400000, suv: 1500000, minibus: 2500000, limousine: 3000000 },
-  "TP. Hồ Chí Minh|Đà Lạt": { sedan: 2400000 },
-  "TP. Hồ Chí Minh|Vũng Tàu": { sedan: 900000 },
-  "Sân bay Cam Ranh|Nha Trang": { sedan: 400000 }
-};
+const referencePricingRoutes = [
+  { from: "TP. Hồ Chí Minh", to: "Mũi Né", sedan: [54, 1400000], suv: [62, 1600000], limousine: [115, 3000000] },
+  { from: "Mũi Né", to: "Cam Ranh", sedan: [54, 1400000], suv: [62, 1600000], limousine: [115, 3000000] },
+  { from: "Nha Trang", to: "Mũi Né", sedan: [54, 1400000], suv: [62, 1600000], limousine: [115, 3000000] },
+  { from: "Mũi Né", to: "Đà Lạt", sedan: [54, 1400000], suv: [62, 1600000], limousine: [115, 3000000] },
+  { from: "Mũi Né", to: "Vũng Tàu", sedan: [54, 1400000], suv: [62, 1600000], limousine: [115, 3000000] },
+  { from: "TP. Hồ Chí Minh", to: "Vũng Tàu", sedan: [38, 1000000], suv: [46, 1200000], limousine: [92, 2400000] },
+  { from: "TP. Hồ Chí Minh", to: "Cần Thơ", sedan: [54, 1400000], suv: [62, 1600000], limousine: [115, 3000000] },
+  { from: "TP. Hồ Chí Minh", to: "Rạch Giá", sedan: [85, 2200000], suv: [92, 2400000], limousine: [231, 6000000] },
+  { from: "Đà Lạt", to: "Nha Trang", sedan: [42, 1100000], suv: [50, 1300000], limousine: [92, 2400000] },
+  { from: "Nha Trang", to: "Đà Nẵng", sedan: [169, 4400000], suv: [185, 4800000], limousine: [385, 10000000] },
+  { from: "TP. Hồ Chí Minh", to: "Nha Trang", sedan: [100, 2600000], suv: [108, 2800000], limousine: [231, 6000000] },
+  { from: "TP. Hồ Chí Minh", to: "Đà Lạt", sedan: [92, 2400000], suv: [100, 2600000], limousine: [231, 6000000] }
+];
+
+const rates = Object.fromEntries(referencePricingRoutes.map((route) => [
+  route.from + "|" + route.to,
+  { sedan: route.sedan[1], suv: route.suv[1], limousine: route.limousine[1] }
+]));
+rates["Sân bay Cam Ranh|Nha Trang"] = { sedan: 400000, suv: 450000, minibus: 900000, limousine: 1200000 };
 
 const pickup = document.getElementById("pickup");
 const dropoff = document.getElementById("dropoff");
@@ -628,13 +671,15 @@ function setup() {
     document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
     showToast(t("Đã chọn tuyến") + " " + localizedDestination(button.dataset.pickup) + " → " + localizedDestination(button.dataset.dropoff) + ".");
   }));
-  document.querySelectorAll(".price-route-select").forEach((button) => button.addEventListener("click", () => {
+  document.getElementById("priceDirectoryBody").addEventListener("click", (event) => {
+    const button = event.target.closest(".price-route-select");
+    if (!button) return;
     pickup.value = button.dataset.pickup;
     dropoff.value = button.dataset.dropoff;
     document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
     window.setTimeout(() => pickup.focus({ preventScroll: true }), 450);
     showToast(t("Đã chọn tuyến") + " " + localizedDestination(button.dataset.pickup) + " → " + localizedDestination(button.dataset.dropoff) + ".");
-  }));
+  });
   document.querySelectorAll(".choose-vehicle").forEach((button) => button.addEventListener("click", () => openBooking(button.dataset.vehicle)));
   document.querySelectorAll("[data-detail-trip]").forEach((button) => button.addEventListener("click", () => {
     activeTrip.type = button.dataset.detailTrip;
