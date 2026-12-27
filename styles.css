@@ -137,21 +137,17 @@ h1, h2, h3, p { margin-top: 0; }
 .price-route-select:hover { transform: translateY(-1px); background: #f4c600; }
 .price-directory-note { margin-top: 16px; color: #727d90; font-size: 10px; line-height: 1.7; }
 .price-tour-list { margin-top: 42px; }
-.price-tour-list__intro { margin: 0 auto 26px; text-align: center; }
-.price-tour-list__intro h3 { max-width: 650px; margin: 0 auto 8px; color: #132b52; font: 700 clamp(21px,2.7vw,29px)/1.25 var(--font-display); }
-.price-tour-list__intro p { margin: 0; color: #727d90; font-size: 12px; }
-.price-tour-groups { display: grid; gap: 25px; }
-.price-tour-group { width: min(880px,100%); margin: 0 auto; }
-.price-tour-group h4 { margin: 0 0 10px; color: #153568; font: 700 18px/1.3 var(--font-display); text-align: center; }
-.price-tour-group .price-table-shell { border-radius: 10px; }
-.price-tour-group .price-table thead { background: linear-gradient(90deg,#328ff2,#58c5ed); }
-.price-tour-group .price-table th, .price-tour-group .price-table td { padding: 11px 14px; border-right: 1px solid #dce7f5; }
-.price-tour-group .price-table th:last-child, .price-tour-group .price-table td:last-child { border-right: 0; }
-.price-tour-group .price-table thead th:not(:first-child), .price-tour-group .price-table td:not(:first-child) { text-align: center; }
-.price-tour-note { width: min(880px,100%); margin: 20px auto 0; padding: 0 2px; color: #555f70; }
-.price-tour-note h4 { margin: 0 0 9px; color: #17386f; font-size: 13px; }
+.price-tour-list__intro { margin: 0 0 22px; }
+.price-tour-list__intro h3 { margin: 0 0 7px; color: #132444; font: 700 clamp(23px,3vw,32px)/1.2 var(--font-display); letter-spacing: -.02em; }
+.price-tour-list__intro p { margin: 0; color: #626d81; font-size: 12px; line-height: 1.7; }
+.price-tour-groups { display: grid; gap: 24px; }
+.price-tour-group { min-width: 0; }
+.price-tour-group h4 { margin: 0 0 9px; color: #132444; font: 700 16px/1.35 var(--font-display); }
+.price-tour-group .price-table__route { width: 38%; }
+.price-tour-note { margin: 20px 0 0; padding: 15px 16px; border: 1px solid rgba(25,56,112,.1); border-radius: 12px; color: #626d81; background: rgba(255,255,255,.7); }
+.price-tour-note h4 { margin: 0 0 8px; color: #132444; font-size: 12px; }
 .price-tour-note ul { margin: 0; padding-left: 18px; }
-.price-tour-note li { padding: 3px 0; font-size: 11px; line-height: 1.65; }
+.price-tour-note li { padding: 3px 0; font-size: 10px; line-height: 1.65; }
 .section--fleet { background: #e8e5dd; color: #171817; }
 .section--fleet .eyebrow { color: #b4502a; }
 .section--fleet .section-subtitle { color: #77756e; }
@@ -312,12 +308,13 @@ h1, h2, h3, p { margin-top: 0; }
   .price-route-select { width: 100%; min-height: 40px; }
   .price-directory-note { font-size: 9px; }
   .price-tour-list { margin-top: 34px; }
-  .price-tour-list__intro { margin-bottom: 20px; }
+  .price-tour-list__intro { margin-bottom: 18px; }
+  .price-tour-list__intro h3 { font-size: 23px; }
   .price-tour-list__intro p { font-size: 10px; }
-  .price-tour-groups { gap: 18px; }
-  .price-tour-group h4 { margin-bottom: 7px; font-size: 16px; }
-  .price-tour-group .price-table th, .price-tour-group .price-table td { border-right: 0; }
-  .price-tour-note { margin-top: 17px; }
+  .price-tour-groups { gap: 19px; }
+  .price-tour-group h4 { margin-bottom: 7px; font-size: 15px; }
+  .price-tour-group .price-table__route { width: auto; }
+  .price-tour-note { margin-top: 16px; padding: 12px; }
   .price-tour-note li { font-size: 10px; }
   .fleet-route { font-size: 9px; }
   .fleet-grid { gap: 9px; }
