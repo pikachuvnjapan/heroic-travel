@@ -86,13 +86,33 @@ Object.assign(translations.en, {
   "Rạch Giá": "Rach Gia", "Tuyến đường": "Route", "Xe 4 chỗ": "4-Seater", "Xe 7 chỗ": "7-Seater", "Đặt xe": "Book",
   "Giá một chiều theo xe, hiển thị cả USD và VND như bảng tham khảo.": "One-way fares per vehicle, shown in USD and VND as in the reference price list.",
   "Giá tính theo xe cho một chiều. Chiều ngược lại cùng mức giá; khứ hồi tính gấp đôi.": "Prices are per vehicle, one way. Reverse routes use the same fare; double the fare for a round trip.",
-  "Từ 1.000.000đ": "From 1,000,000 VND"
+  "Từ 1.000.000đ": "From 1,000,000 VND",
+  "🌴 BẢNG GIÁ TOUR & CITY TOUR – Xe riêng Mũi Né": "🌴 TOUR & CITY TOUR PRICE LIST – Mui Ne Private Car",
+  "Xe riêng – Tài xế địa phương – Không phí ẩn": "Private Car – Local Driver – No Hidden Fees",
+  "Ho Chi Minh Tour": "Ho Chi Minh Tour",
+  "Mui Ne Private Car for Sightseeing": "Mui Ne Private Car for Sightseeing",
+  "All Provinces Tour": "All Provinces Tour",
+  "⚠️ LƯU Ý:": "⚠️ NOTE:",
+  "Giá đã bao gồm xe, tài xế, nhiên liệu và phí cầu đường.": "Your fare includes the car, driver, fuel and tolls.",
+  "Chi phí ăn uống và vé tham quan chưa bao gồm.": "Meals and entrance tickets cost extra.",
+  "Nếu cần thêm thời gian, mỗi giờ phát sinh là 100.000 VND.": "If you need more time, each extra hour costs 100.000 VND.",
+  "Vượt quá giới hạn quãng đường, mỗi kilomet phát sinh là 10.000 VND.": "Beyond the distance limit, each extra kilometre costs 10.000 VND."
 });
 Object.assign(translations.ru, {
   "Rạch Giá": "Ратьзя", "Tuyến đường": "Маршрут", "Xe 4 chỗ": "4-местный автомобиль", "Xe 7 chỗ": "7-местный автомобиль", "Đặt xe": "Заказать",
   "Giá một chiều theo xe, hiển thị cả USD và VND như bảng tham khảo.": "Цена за автомобиль в одну сторону указана в USD и VND, как в таблице цен.",
   "Giá tính theo xe cho một chiều. Chiều ngược lại cùng mức giá; khứ hồi tính gấp đôi.": "Цена указана за автомобиль в одну сторону. Обратный маршрут стоит столько же; поездка туда и обратно — двойная цена.",
-  "Từ 1.000.000đ": "От 1 000 000 VND"
+  "Từ 1.000.000đ": "От 1 000 000 VND",
+  "🌴 BẢNG GIÁ TOUR & CITY TOUR – Xe riêng Mũi Né": "🌴 ЦЕНЫ НА ТУРЫ И ПОЕЗДКИ ПО ГОРОДУ — частный автомобиль в Муйне",
+  "Xe riêng – Tài xế địa phương – Không phí ẩn": "Частный автомобиль — местный водитель — без скрытых платежей",
+  "Ho Chi Minh Tour": "Туры из Хошимина",
+  "Mui Ne Private Car for Sightseeing": "Экскурсии из Муйне на частном автомобиле",
+  "All Provinces Tour": "Поездки по провинциям",
+  "⚠️ LƯU Ý:": "⚠️ ПРИМЕЧАНИЕ:",
+  "Giá đã bao gồm xe, tài xế, nhiên liệu và phí cầu đường.": "В стоимость входят автомобиль, водитель, топливо и дорожные сборы.",
+  "Chi phí ăn uống và vé tham quan chưa bao gồm.": "Питание и входные билеты оплачиваются отдельно.",
+  "Nếu cần thêm thời gian, mỗi giờ phát sinh là 100.000 VND.": "Дополнительный час стоит 100 000 VND.",
+  "Vượt quá giới hạn quãng đường, mỗi kilomet phát sinh là 10.000 VND.": "Каждый километр сверх лимита стоит 10 000 VND."
 });
 
 const supportedLanguages = ["vi", "en", "ru"];
@@ -198,6 +218,24 @@ function renderDirectoryPrices() {
   }).join("");
 }
 
+function renderTourPricingTables() {
+  const container = document.getElementById("tourPriceDirectory");
+  if (!container) return;
+  const vndFormat = new Intl.NumberFormat("vi-VN");
+  container.innerHTML = tourPricingGroups.map((group) => {
+    const title = group.title[currentLanguage];
+    const rows = group.rows.map((row) => {
+      const [fourUsd, fourVnd] = row.four;
+      const [sevenUsd, sevenVnd] = row.seven;
+      const fare = (usd, vnd) => '<div class="price-table__fare"><strong>' + usd + ' USD</strong><span>(' + vndFormat.format(vnd) + ' VND)</span></div>';
+      return '<tr><th scope="row" class="price-table__route">' + row.route[currentLanguage] + '</th>' +
+        '<td data-label="' + t("Xe 4 chỗ") + '">' + fare(fourUsd, fourVnd) + '</td>' +
+        '<td data-label="' + t("Xe 7 chỗ") + '">' + fare(sevenUsd, sevenVnd) + '</td></tr>';
+    }).join("");
+    return '<section class="price-tour-group" aria-label="' + title + '"><h4>' + title + '</h4><div class="price-table-shell"><table class="price-table"><thead><tr><th scope="col">' + t("Tuyến đường") + '</th><th scope="col">' + t("Xe 4 chỗ") + '</th><th scope="col">' + t("Xe 7 chỗ") + '</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>';
+  }).join("");
+}
+
 function applyLanguage(language) {
   if (!supportedLanguages.includes(language)) return;
   currentLanguage = language;
@@ -227,6 +265,7 @@ function applyLanguage(language) {
   updateRouteOptions();
   updatePassengerAndBagOptions();
   renderDirectoryPrices();
+  renderTourPricingTables();
   if (activeTrip) updateFleetSummary();
   document.querySelectorAll(".price-card__list [data-quote]").forEach((element) => { element.textContent = t("Liên hệ"); });
   refreshBookingSummary();
@@ -302,6 +341,30 @@ const referencePricingRoutes = [
   { from: "Nha Trang", to: "Đà Nẵng", sedan: [169, 4400000], suv: [185, 4800000], limousine: [385, 10000000] },
   { from: "TP. Hồ Chí Minh", to: "Nha Trang", sedan: [100, 2600000], suv: [108, 2800000], limousine: [231, 6000000] },
   { from: "TP. Hồ Chí Minh", to: "Đà Lạt", sedan: [92, 2400000], suv: [100, 2600000], limousine: [231, 6000000] }
+];
+
+const tourPricingGroups = [
+  {
+    title: { vi: "Tour Hồ Chí Minh", en: "Ho Chi Minh Tour", ru: "Туры из Хошимина" },
+    rows: [
+      { route: { vi: "TP. Hồ Chí Minh → Địa đạo Củ Chi", en: "Ho Chi Minh → Cu Chi Tunnels", ru: "Хошимин → Тоннели Кути" }, four: [58, 1500000], seven: [65, 1700000] },
+      { route: { vi: "TP. Hồ Chí Minh → Tour Đồng bằng sông Cửu Long", en: "Ho Chi Minh → Mekong Delta Tour", ru: "Хошимин → Тур по дельте Меконга" }, four: [69, 1800000], seven: [77, 2000000] }
+    ]
+  },
+  {
+    title: { vi: "Xe riêng Mũi Né tham quan", en: "Mui Ne Private Car for Sightseeing", ru: "Экскурсии из Муйне на частном автомобиле" },
+    rows: [
+      { route: { vi: "Mũi Né → Bàu Trắng (Đồi Cát Trắng)", en: "Mui Ne → Bau Trang (White Sand Dunes)", ru: "Муйне → Бау Чанг (Белые дюны)" }, four: [30, 800000], seven: [38, 1000000] },
+      { route: { vi: "Mũi Né → Núi Tà Cú", en: "Mui Ne → Ta Cu Mountain", ru: "Муйне → гора Та-Ку" }, four: [46, 1200000], seven: [54, 1400000] }
+    ]
+  },
+  {
+    title: { vi: "Tour các tỉnh", en: "All Provinces Tour", ru: "Поездки по провинциям" },
+    rows: [
+      { route: { vi: "8 GIỜ – TỐI ĐA 100 KM", en: "8 HOURS – MAX 100 KM", ru: "8 ЧАСОВ — МАКС. 100 КМ" }, four: [69, 1800000], seven: [77, 2000000] },
+      { route: { vi: "10 GIỜ – TỐI ĐA 100 KM", en: "10 HOURS – MAX 100 KM", ru: "10 ЧАСОВ — МАКС. 100 КМ" }, four: [85, 2200000], seven: [92, 2400000] }
+    ]
+  }
 ];
 
 const rates = Object.fromEntries(referencePricingRoutes.map((route) => [
