@@ -427,7 +427,7 @@ h1, h2, h3, p { margin-top: 0; }
   .footer-brand, .footer-callout { grid-column: 1 / -1; }
   .footer-callout { max-width: none; }
   .footer-bottom { min-height: 58px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 4px; padding: 10px 0; font-size: 8px; }
-  .quick-contact { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); flex-direction: row; gap: 7px; }
+  .quick-contact { right: 10px; bottom: calc(11px + env(safe-area-inset-bottom)); flex-direction: column; gap: 6px; }
   .quick-contact__link { width: 38px; height: 38px; }
   .quick-contact__icon { width: 21px; height: 21px; }
   .quick-contact__icon--phone { width: 18px; height: 18px; }
